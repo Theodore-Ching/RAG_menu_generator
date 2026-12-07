@@ -1,0 +1,8 @@
+fastembed
+groq
+numpy
+pandas
+pyarrow
+python-dotenv
+rank-bm25
+scikit-learn

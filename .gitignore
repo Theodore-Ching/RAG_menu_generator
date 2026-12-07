@@ -3,3 +3,5 @@
 venv
 .env
 env
+__pycache__/
+knowledge_base/dense_embeddings/
