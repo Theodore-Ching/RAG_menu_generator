@@ -205,6 +205,8 @@ def generate_menu(user_request: str, k: int = 5) -> dict:
     )
     menu_text = response.choices[0].message.content.strip()
 
+    # print(menu_text)  # for debugging
+
     return {
         "user_request":   user_request,
         "course_queries": course_queries,
@@ -244,18 +246,20 @@ print("RAG pipeline functions defined.")
 # ------------------------------------------------------------------------------------------------------------------------------------------------------
 # demonstration queries
 # ------------------------------------------------------------------------------------------------------------------------------------------------------
+if __name__ == "__main__":
+    demo_requests = {
+        "Level 1 - Simple":
+            "Suggest a 3-course dinner menu: a soup starter, a chicken main dish, and a cake for dessert.",
+        "Level 2 - Intermediate":
+            "Plan a 3-course Italian dinner (starter, pasta main, dessert) for a dinner party.",
+        "Level 3 - Hard":
+            "Create a low-fat, vegetarian 3-course dinner (soup, main, dessert). Avoid using cheese or cream.",
+        "Level 4 - ????":
+                "Create a Chinese 5-course dinner (soup, appetizer, main, side dish, dessert).",
+    }
 
-demo_requests = {
-    "Level 1 - Simple":
-        "Suggest a 3-course dinner menu: a soup starter, a chicken main dish, and a cake for dessert.",
-    "Level 2 - Intermediate":
-        "Plan a 3-course Italian dinner (starter, pasta main, dessert) for a dinner party.",
-    "Level 3 - Hard":
-        "Create a low-fat, vegetarian 3-course dinner (soup, main, dessert). Avoid using cheese or cream.",
-}
-
-menus = {}
-for level, request in demo_requests.items():
-    print(f"{level.upper()}")
-    menus[level] = generate_menu(request)
-    display_menu_result(menus[level])
+    menus = {}
+    for level, request in demo_requests.items():
+        print(f"{level.upper()}")
+        menus[level] = generate_menu(request)
+        display_menu_result(menus[level])
