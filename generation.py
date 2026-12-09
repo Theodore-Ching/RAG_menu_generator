@@ -171,8 +171,8 @@ Menu:"""
 _GENERATION_SYSTEM = (
     "You are a professional chef and menu designer. "
     "Generate structured dinner menus based on the retrieved recipes provided. "
-    "For each course include a title, a short description citing the source recipe, "
-    "and numbered recipe steps. Always acknowledge all dietary and cultural constraints."
+    "For each course include a title, a short description citing the source recipe, ingredient list, and numbered recipe steps."
+    "Always acknowledge all dietary and cultural constraints."
 )
 
 
@@ -201,7 +201,7 @@ def generate_menu(user_request: str, k: int = 5) -> dict:
             {"role": "user",   "content": prompt},
         ],
         temperature=0.7,
-        max_tokens=1200,
+        max_tokens=3000,
     )
     menu_text = response.choices[0].message.content.strip()
 

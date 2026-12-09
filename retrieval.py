@@ -237,15 +237,15 @@ def retrieve_top_k(
 
     return results.reset_index(drop=True)
 
-if __name__ == "__main__":
-    # measure retrieval latency
-    sample_query = "Give me some chicken dinner recipes."
-    _ = retrieve_top_k(sample_query)       # warm-up
-    t0 = time.time()
-    sample_results = retrieve_top_k(sample_query)
-    latency_ms = (time.time() - t0) * 1000
+# if __name__ == "__main__":
+#     # measure retrieval latency
+#     sample_query = "Give me some chicken dinner recipes."
+#     _ = retrieve_top_k(sample_query)       # warm-up
+#     t0 = time.time()
+#     sample_results = retrieve_top_k(sample_query)
+#     latency_ms = (time.time() - t0) * 1000
 
-    print(f"Retrieval latency (sample)   : {latency_ms:.1f} ms")
-    print()
-    print(f"Top-5 results for: '{sample_query}'")
-    print(sample_results[['Title', 'bm25_score']].to_string())
+#     print(f"Retrieval latency (sample)   : {latency_ms:.1f} ms")
+#     print()
+#     print(f"Top-5 results for: '{sample_query}'")
+#     print(sample_results[['Title', 'bm25_score']].to_string())
